@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reservas Online — tu negocio, sin llamadas perdidas</title>
+<style>
+  :root{
+    --bg:#0b0f14;
+    --bg-card:#121820;
+    --text:#eef2f6;
+    --text-dim:#9aa7b5;
+    --accent:#3ddc84;
+    --accent-dim:#1f8a53;
+    --border:#22303c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:32px 20px 80px;}
+  header{text-align:center;padding:24px 0 8px;}
+  .badge{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    background:rgba(61,220,132,.1);
+    border:1px solid rgba(61,220,132,.3);
+    padding:5px 12px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+  h1{
+    font-size:28px;
+    line-height:1.25;
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  h1 span{color:var(--accent);}
+  .lead{
+    color:var(--text-dim);
+    font-size:16px;
+    max-width:480px;
+    margin:0 auto;
+  }
+  .cta-row{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:26px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-block;
+    padding:14px 22px;
+    border-radius:12px;
+    font-weight:600;
+    font-size:15px;
+    text-decoration:none;
+    transition:opacity .15s ease;
+  }
+  .btn:active{opacity:.8;}
+  .btn-primary{
+    background:var(--accent);
+    color:#04140a;
+  }
+  .btn-secondary{
+    background:transparent;
+    color:var(--text);
+    border:1px solid var(--border);
+  }
+  section{margin-top:56px;}
+  .section-title{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--text-dim);
+    margin-bottom:18px;
+    text-align:center;
+  }
+  .steps{
+    display:grid;
+    gap:14px;
+  }
+  .step{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:18px 18px;
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+  }
+  .step-num{
+    flex:0 0 auto;
+    width:30px;height:30px;
+    border-radius:50%;
+    background:rgba(61,220,132,.12);
+    color:var(--accent);
+    font-weight:700;
+    font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .step-body h3{font-size:15px;margin-bottom:4px;}
+  .step-body p{font-size:14px;color:var(--text-dim);}
+  .features{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+  .feature{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px;
+    text-align:center;
+  }
+  .feature .icon{font-size:22px;margin-bottom:8px;display:block;}
+  .feature h3{font-size:13.5px;font-weight:600;margin-bottom:4px;}
+  .feature p{font-size:12.5px;color:var(--text-dim);}
+  .proof{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px;
+  }
+  .proof p.intro{font-size:14px;color:var(--text-dim);margin-bottom:16px;text-align:center;}
+  .proof-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 0;
+    border-top:1px solid var(--border);
+  }
+  .proof-item:first-of-type{border-top:none;}
+  .proof-item .name{font-size:14px;font-weight:600;}
+  .proof-item .desc{font-size:12.5px;color:var(--text-dim);}
+  .proof-item a{color:var(--accent);font-weight:600;text-decoration:none;font-size:13px;white-space:nowrap;margin-left:12px;}
+  .pricing{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:24px;
+  }
+  .pricing .row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:10px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .pricing .row:last-child{border-bottom:none;}
+  .pricing .label{font-size:14px;color:var(--text-dim);}
+  .pricing .value{font-size:15px;font-weight:600;}
+  footer{
+    margin-top:64px;
+    text-align:center;
+  }
+  .final-cta{
+    background:linear-gradient(180deg, rgba(61,220,132,.10), rgba(61,220,132,0));
+    border:1px solid rgba(61,220,132,.25);
+    border-radius:18px;
+    padding:30px 20px;
+    text-align:center;
+  }
+  .final-cta h2{font-size:20px;margin-bottom:8px;}
+  .final-cta p{color:var(--text-dim);font-size:14px;margin-bottom:20px;}
+  .foot-note{
+    margin-top:28px;
+    font-size:12px;
+    color:var(--text-dim);
+    opacity:.7;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="badge">Reservas Online</span>
+    <h1>Deja de perder clientes <span>por no contestar el teléfono</span></h1>
+    <p class="lead">Sistema de reservas online para tu negocio: tus clientes reservan cita 24/7, tú gestionas todo desde un panel. Listo en pocos días, con tu marca.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://wa.me/34602313668?text=Hola%2C%20me%20interesa%20el%20sistema%20de%20reservas%2C%20cu%C3%A9ntame%20m%C3%A1s" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a class="btn btn-secondary" href="#como-funciona">Cómo funciona</a>
+    </div>
+  </header>
+
+  <section id="como-funciona">
+    <div class="section-title">Cómo funciona</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Me cuentas tu negocio</h3>
+          <p>Qué servicios ofreces, horarios, tu marca, logo y colores. Peluquería, clínica estética, gimnasio, taller — cualquier negocio con citas.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Personalizo tu sistema</h3>
+          <p>Calendario de reservas, servicios, panel de administración — todo adaptado a cómo trabajas.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Lo recibes listo</h3>
+          <p>Publicado y funcionando en pocos días. Tus clientes reservan solos, sin llamarte.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">Qué incluye</div>
+    <div class="features">
+      <div class="feature">
+        <span class="icon">📅</span>
+        <h3>Reservas 24/7</h3>
+        <p>Tus clientes reservan cuando quieran, sin llamarte ni esperar respuesta.</p>
+      </div>
+      <div class="feature">
+        <span class="icon">🗂️</span>
+        <h3>Panel de gestión</h3>
+        <p>Ves todas las citas, servicios y clientes desde un solo lugar.</p>
+      </div>
+      <div class="feature">
+        <span class="icon">💬</span>
+        <h3>CRM y reseñas</h3>
+        <p>Historial de clientes y valoraciones, integrados en el mismo panel.</p>
+      </div>
+      <div class="feature">
+        <span class="icon">📱</span>
+        <h3>Funciona en el móvil</h3>
+        <p>Tanto para ti como para tus clientes, sin apps que instalar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">Ya funciona de verdad</div>
+    <div class="proof">
+      <p class="intro">Este mismo sistema ya lo usan estos dos negocios — puedes verlo funcionando ahora mismo:</p>
+      <div class="proof-item">
+        <div>
+          <div class="name">Ana Nails Pro</div>
+          <div class="desc">Reservas para salón de uñas</div>
+        </div>
+        <a href="https://ana-nails-xi.vercel.app" target="_blank" rel="noopener">Ver tienda →</a>
+      </div>
+      <div class="proof-item">
+        <div>
+          <div class="name">Luxury Hair Studio</div>
+          <div class="desc">Reservas para salón de peluquería</div>
+        </div>
+        <a href="https://luxury-hair-two.vercel.app" target="_blank" rel="noopener">Ver tienda →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">Precio orientativo</div>
+    <div class="pricing">
+      <div class="row">
+        <span class="label">Puesta en marcha (una vez)</span>
+        <span class="value">400–700 €</span>
+      </div>
+      <div class="row">
+        <span class="label">Mantenimiento mensual (opcional)</span>
+        <span class="value">20–30 €/mes</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="final-cta">
+      <h2>¿Te interesa para tu negocio?</h2>
+      <p>Escríbeme y hablamos de tu caso, sin compromiso.</p>
+      <a class="btn btn-primary" href="https://wa.me/34602313668?text=Hola%2C%20me%20interesa%20el%20sistema%20de%20reservas%2C%20cu%C3%A9ntame%20m%C3%A1s" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+    <p class="foot-note">Desarrollo web y sistemas de reservas — Donostia-San Sebastián</p>
+  </footer>
+
+</div>
+</body>
+</html>

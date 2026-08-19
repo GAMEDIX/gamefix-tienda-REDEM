@@ -3,292 +3,872 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reservas Online — tu negocio, sin llamadas perdidas</title>
+<title>GAME FIX — Móviles gaming reacondicionados</title>
+<meta name="description" content="Catálogo de móviles gaming de gama media a premium, con fotos reales, grados de estado verificados y entrega en Nicaragua y Cuba.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark">
+<!--
+  Nota de seguridad para quien despliegue este archivo: las etiquetas <meta http-equiv>
+  no pueden fijar frame-ancestors, X-Frame-Options, HSTS, X-Content-Type-Options ni
+  Cross-Origin-Opener/Resource-Policy — esas cabeceras solo las respeta el navegador si
+  las envía el servidor HTTP. Este repo incluye vercel.json con esas cabeceras para
+  cuando el sitio se sirva desde Vercel (o un equivalente en el hosting que se use).
+  El CSP de abajo usa hashes SHA-256 exactos de los bloques de estilo y de script
+  en vez de 'unsafe-inline', para que un script inyectado (XSS) no pueda ejecutarse
+  aunque alguien logre insertar HTML/atributos en el DOM.
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LSz+M70WF7v4VhTT0yMYKKJ0GL3ERHKoSFcfIiL+88Y=' 'sha256-0EEDc3Z1VZRBoArCcTOFjch8VmK+HyqXWPcPXSAg3O8='; style-src 'sha256-qvRllWZOww19aTI7RYsyCwVWiammy179KQP78T5bbww=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://fdn2.gsmarena.com; connect-src https://fonts.googleapis.com https://fonts.gstatic.com; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests;">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232f8fff'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='6' fill='%2305060b'/%3E%3Cpath d='M13 2 4 14h6l-1 8 9-12h-6z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0b0f14;
-    --bg-card:#121820;
-    --text:#eef2f6;
-    --text-dim:#9aa7b5;
-    --accent:#3ddc84;
-    --accent-dim:#1f8a53;
-    --border:#22303c;
+:root{
+  --bg: #05060b;
+  --bg-panel: #0a0d18;
+  --bg-card: #0d1224;
+  --bg-card-hi: #121a34;
+  --blue: #2f8fff;
+  --blue-glow: #6ab8ff;
+  --purple: #8b5cf6;
+  --red: #ff3b5c;
+  --green: #22c55e;
+  --amber: #f5b93f;
+  --line: rgba(120,150,220,0.14);
+  --line-hi: rgba(120,150,220,0.28);
+  --text: #eef2fb;
+  --text-dim: #8d99bd;
+  --text-dimmer: #5c6788;
+  --brand: var(--blue-glow);
+  --brand-glow: rgba(47,143,255,0.4);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth; overflow-x:hidden;}
+body{
+  background: var(--bg);
+  color: var(--text);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  width:100%;
+}
+h1,h2,h3,.display{ font-family:'Rajdhani',system-ui,sans-serif; text-transform:uppercase; letter-spacing:0.02em; }
+.mono{ font-family:'JetBrains Mono',monospace; }
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+button{font-family:inherit;}
+::selection{ background: var(--blue); color:#fff; }
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:0.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.001ms !important;
+    scroll-behavior:auto !important;
   }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.5;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:640px;margin:0 auto;padding:32px 20px 80px;}
-  header{text-align:center;padding:24px 0 8px;}
-  .badge{
-    display:inline-block;
-    font-size:12px;
-    letter-spacing:.06em;
-    text-transform:uppercase;
-    color:var(--accent);
-    background:rgba(61,220,132,.1);
-    border:1px solid rgba(61,220,132,.3);
-    padding:5px 12px;
-    border-radius:999px;
-    margin-bottom:18px;
-  }
-  h1{
-    font-size:28px;
-    line-height:1.25;
-    font-weight:700;
-    margin-bottom:14px;
-  }
-  h1 span{color:var(--accent);}
-  .lead{
-    color:var(--text-dim);
-    font-size:16px;
-    max-width:480px;
-    margin:0 auto;
-  }
-  .cta-row{
-    display:flex;
-    justify-content:center;
-    gap:12px;
-    margin-top:26px;
-    flex-wrap:wrap;
-  }
-  .btn{
-    display:inline-block;
-    padding:14px 22px;
-    border-radius:12px;
-    font-weight:600;
-    font-size:15px;
-    text-decoration:none;
-    transition:opacity .15s ease;
-  }
-  .btn:active{opacity:.8;}
-  .btn-primary{
-    background:var(--accent);
-    color:#04140a;
-  }
-  .btn-secondary{
-    background:transparent;
-    color:var(--text);
-    border:1px solid var(--border);
-  }
-  section{margin-top:56px;}
-  .section-title{
-    font-size:13px;
-    text-transform:uppercase;
-    letter-spacing:.08em;
-    color:var(--text-dim);
-    margin-bottom:18px;
-    text-align:center;
-  }
-  .steps{
-    display:grid;
-    gap:14px;
-  }
-  .step{
-    background:var(--bg-card);
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:18px 18px;
-    display:flex;
-    gap:14px;
-    align-items:flex-start;
-  }
-  .step-num{
-    flex:0 0 auto;
-    width:30px;height:30px;
-    border-radius:50%;
-    background:rgba(61,220,132,.12);
-    color:var(--accent);
-    font-weight:700;
-    font-size:14px;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .step-body h3{font-size:15px;margin-bottom:4px;}
-  .step-body p{font-size:14px;color:var(--text-dim);}
-  .features{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-  }
-  .feature{
-    background:var(--bg-card);
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:16px;
-    text-align:center;
-  }
-  .feature .icon{font-size:22px;margin-bottom:8px;display:block;}
-  .feature h3{font-size:13.5px;font-weight:600;margin-bottom:4px;}
-  .feature p{font-size:12.5px;color:var(--text-dim);}
-  .proof{
-    background:var(--bg-card);
-    border:1px solid var(--border);
-    border-radius:16px;
-    padding:22px;
-  }
-  .proof p.intro{font-size:14px;color:var(--text-dim);margin-bottom:16px;text-align:center;}
-  .proof-item{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:12px 0;
-    border-top:1px solid var(--border);
-  }
-  .proof-item:first-of-type{border-top:none;}
-  .proof-item .name{font-size:14px;font-weight:600;}
-  .proof-item .desc{font-size:12.5px;color:var(--text-dim);}
-  .proof-item a{color:var(--accent);font-weight:600;text-decoration:none;font-size:13px;white-space:nowrap;margin-left:12px;}
-  .pricing{
-    background:var(--bg-card);
-    border:1px solid var(--border);
-    border-radius:16px;
-    padding:24px;
-  }
-  .pricing .row{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    padding:10px 0;
-    border-bottom:1px solid var(--border);
-  }
-  .pricing .row:last-child{border-bottom:none;}
-  .pricing .label{font-size:14px;color:var(--text-dim);}
-  .pricing .value{font-size:15px;font-weight:600;}
-  footer{
-    margin-top:64px;
-    text-align:center;
-  }
-  .final-cta{
-    background:linear-gradient(180deg, rgba(61,220,132,.10), rgba(61,220,132,0));
-    border:1px solid rgba(61,220,132,.25);
-    border-radius:18px;
-    padding:30px 20px;
-    text-align:center;
-  }
-  .final-cta h2{font-size:20px;margin-bottom:8px;}
-  .final-cta p{color:var(--text-dim);font-size:14px;margin-bottom:20px;}
-  .foot-note{
-    margin-top:28px;
-    font-size:12px;
-    color:var(--text-dim);
-    opacity:.7;
-  }
+}
+
+.noise-grid{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(90deg, rgba(120,150,220,0.035) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(120,150,220,0.035) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black, transparent 70%);
+}
+
+/* ===== Aurora — fondo animado exótico ===== */
+.aurora{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.aurora i{ position:absolute; display:block; border-radius:50%; filter:blur(80px); opacity:0.32; will-change:transform; }
+.aurora i:nth-child(1){ width:480px; height:480px; background:var(--blue); top:-180px; left:-140px; animation:aurora-drift-1 24s ease-in-out infinite; }
+.aurora i:nth-child(2){ width:420px; height:420px; background:var(--purple); top:80px; right:-160px; animation:aurora-drift-2 28s ease-in-out infinite; }
+.aurora i:nth-child(3){ width:380px; height:380px; background:var(--red); bottom:-180px; left:32%; animation:aurora-drift-3 32s ease-in-out infinite; }
+@keyframes aurora-drift-1{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(70px,50px); } }
+@keyframes aurora-drift-2{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(-60px,70px); } }
+@keyframes aurora-drift-3{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(50px,-60px); } }
+
+/* ===== Header ===== */
+header{
+  position:sticky; top:0; z-index:60;
+  background: rgba(5,6,11,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1180px; margin:0 auto;
+  padding: 14px 20px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.logo{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:21px; letter-spacing:0.03em; white-space:nowrap; }
+.logo span{
+  background: linear-gradient(90deg, var(--blue-glow), var(--purple), var(--red), var(--blue-glow));
+  background-size:300% 100%;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation: accent-shift 7s ease infinite;
+}
+.header-actions{ display:flex; align-items:center; gap:10px; }
+.country-switch{
+  display:flex; background:var(--bg-card); border:1px solid var(--line);
+  border-radius:8px; padding:3px; font-size:12px; font-weight:600;
+}
+.country-switch button{
+  background:none; border:none; color:var(--text-dim);
+  padding:6px 10px; border-radius:6px; cursor:pointer;
+}
+.country-switch button.active{ background:var(--blue); color:#fff; }
+.cart-btn{
+  display:flex; align-items:center; gap:8px;
+  background:var(--bg-card); border:1px solid var(--line);
+  padding:9px 13px; border-radius:8px; font-weight:600; font-size:13.5px;
+  cursor:pointer; color:var(--text); position:relative;
+}
+.cart-count{
+  background:var(--red); color:#fff; font-size:11px; font-weight:700;
+  border-radius:20px; min-width:18px; height:18px;
+  display:flex; align-items:center; justify-content:center; padding:0 4px;
+}
+
+/* ===== Status banner (checkout success/cancel/error) ===== */
+.status-banner{
+  max-width:1180px; margin: 14px auto 0; padding: 0 20px;
+  position:relative; z-index:1;
+}
+.status-banner .box{
+  border-radius:12px; padding:14px 16px; font-size:13.5px; line-height:1.5;
+  display:flex; gap:10px; align-items:flex-start; border:1px solid var(--line);
+}
+.status-banner.success .box{ background: rgba(34,197,94,0.10); border-color: rgba(34,197,94,0.35); color:#c9f7d9; }
+.status-banner.cancel .box{ background: rgba(245,185,63,0.10); border-color: rgba(245,185,63,0.35); color:#ffe8b3; }
+.status-banner.error .box{ background: rgba(255,59,92,0.10); border-color: rgba(255,59,92,0.35); color:#ffd0d9; }
+.status-banner .close{ margin-left:auto; background:none; border:none; color:inherit; cursor:pointer; font-size:16px; opacity:.7; }
+
+/* ===== Hero ===== */
+.hero{
+  position:relative; z-index:1;
+  max-width:1180px; margin:0 auto;
+  padding: 54px 20px 30px;
+  display:grid; grid-template-columns:1fr; gap:30px;
+}
+@media(min-width:860px){ .hero{ grid-template-columns: 1.3fr 1fr; align-items:center; } }
+
+/* En móviles angostos, el logo + selector de país + cuenta + carrito no caben
+   en una sola fila — se compactan para que el botón del carrito nunca quede
+   fuera de pantalla (bug real detectado: en 420px de ancho el carrito se
+   empujaba fuera del viewport y quedaba inalcanzable). */
+@media(max-width:480px){
+  .header-inner{ padding:12px 12px; gap:6px; }
+  .header-actions{ gap:6px; }
+  .logo{ font-size:16px; }
+  .country-switch{ padding:2px; }
+  .country-switch button{ padding:6px 7px; }
+  .cs-label{ display:none; }
+  #accountLabel{ display:none; }
+  .cart-btn{ padding:9px 9px; gap:4px; }
+}
+.hero-eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  color:var(--blue-glow); font-family:'JetBrains Mono',monospace; font-weight:600;
+  font-size:11.5px; letter-spacing:0.14em; margin-bottom:16px;
+}
+.hero-eyebrow::before{ content:"●"; color:var(--green); font-size:9px; }
+.hero h1{
+  font-size: clamp(38px, 7vw, 60px);
+  line-height:0.96; font-weight:700;
+}
+.hero h1 .accent{
+  background: linear-gradient(90deg, var(--blue-glow), var(--purple), var(--red), var(--blue-glow));
+  background-size:300% 100%;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation: accent-shift 6s ease infinite;
+}
+@keyframes accent-shift{ 0%{ background-position:0% 50%; } 50%{ background-position:100% 50%; } 100%{ background-position:0% 50%; } }
+.hero p{ color:var(--text-dim); font-size:15px; max-width:440px; margin-top:16px; line-height:1.55; }
+.hero-stats{ display:flex; gap:26px; margin-top:26px; flex-wrap:wrap; }
+.hero-stats div b{ font-family:'Rajdhani',sans-serif; font-size:24px; font-weight:700; display:block; }
+.hero-stats div span{ font-size:11.5px; color:var(--text-dimmer); text-transform:uppercase; letter-spacing:0.06em; }
+
+.hero-panel{
+  background: linear-gradient(160deg, var(--bg-card-hi), var(--bg-card));
+  border:1px solid var(--line-hi);
+  border-radius:16px;
+  padding:22px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-panel::before{
+  content:""; position:absolute; top:-50%; right:-30%;
+  width:260px; height:260px;
+  background: radial-gradient(circle, rgba(47,143,255,0.18), transparent 70%);
+}
+.hero-panel::after{
+  content:""; position:absolute; top:50%; left:50%; width:150%; height:150%;
+  transform: translate(-50%,-50%) rotate(0deg);
+  border-radius:50%; pointer-events:none; z-index:0;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(139,92,246,0.16) 40deg, transparent 90deg, transparent 210deg, rgba(47,143,255,0.16) 260deg, transparent 320deg);
+  animation: device-halo-spin 16s linear infinite;
+  opacity:0.7;
+}
+.panel-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; position:relative; z-index:1; }
+.panel-head span{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-dimmer); }
+.panel-head .live{ color:var(--green); display:flex; align-items:center; gap:5px; }
+.panel-head .live::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); }
+.readout-row{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 0; border-bottom:1px solid var(--line); position:relative; z-index:1;
+  font-size:13px;
+}
+.readout-row:last-child{ border-bottom:none; }
+.readout-row .label{ color:var(--text-dim); }
+.readout-row .val{ font-family:'JetBrains Mono',monospace; font-weight:600; color:var(--blue-glow); }
+.readout-bar{
+  width:100%; height:4px; background:rgba(255,255,255,0.06); border-radius:4px; margin-top:14px; overflow:hidden; position:relative; z-index:1;
+}
+.readout-bar i{
+  display:block; height:100%; border-radius:4px; width:88%;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+}
+
+/* ===== Filter bar ===== */
+.filter-bar{
+  max-width:1180px; margin: 30px auto 0; padding: 0 20px;
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+  position:relative; z-index:1;
+}
+.filter-bar .label{ font-size:12px; color:var(--text-dimmer); margin-right:4px; text-transform:uppercase; letter-spacing:0.06em; font-family:'JetBrains Mono',monospace;}
+.chip{
+  background:var(--bg-card); border:1px solid var(--line); color:var(--text-dim);
+  padding:7px 13px; border-radius:100px; font-size:12.5px; font-weight:600; cursor:pointer;
+  transition: border-color .15s, box-shadow .15s, background .15s, color .15s;
+}
+.chip.active{ background:var(--blue); border-color:var(--blue); color:#fff; box-shadow:0 0 18px -3px rgba(47,143,255,0.75); }
+
+.section-title{
+  max-width:1180px; margin: 34px auto 16px; padding:0 20px;
+  display:flex; align-items:baseline; justify-content:space-between;
+  position:relative; z-index:1;
+}
+.section-title h2{ font-size:21px; font-weight:700; }
+.section-title span{ color:var(--text-dimmer); font-size:12.5px; font-family:'JetBrains Mono',monospace; text-transform:none; }
+
+/* ===== Product grid ===== */
+.grid{
+  max-width:1180px; margin:0 auto; padding:0 20px 20px;
+  display:grid; grid-template-columns:1fr; gap:16px;
+  position:relative; z-index:1;
+}
+@media(min-width:640px){ .grid{ grid-template-columns:1fr 1fr; } }
+@media(min-width:980px){ .grid{ grid-template-columns:1fr 1fr 1fr; } }
+
+/* Identidad de marca — se conserva el color propio de cada fabricante aunque
+   se muestre la foto real del equipo (glow de borde, franja superior y tinte
+   de viñeta sobre la imagen). */
+.card[data-brand="redmagic"]{ --brand:#ff6b85; --brand-glow: rgba(255,59,92,0.55); }
+.card[data-brand="rog"]{ --brand:#f5b93f; --brand-glow: rgba(245,185,63,0.55); }
+.card[data-brand="blackshark"]{ --brand:#b39dfb; --brand-glow: rgba(139,92,246,0.6); }
+.card[data-brand="infinix"]{ --brand:#6ab8ff; --brand-glow: rgba(47,143,255,0.55); }
+.card[data-brand="iqoo"]{ --brand:#4ade80; --brand-glow: rgba(34,197,94,0.55); }
+.card[data-brand="poco"]{ --brand:#e2e8f7; --brand-glow: rgba(226,232,247,0.45); }
+.modal[data-brand="redmagic"]{ --brand:#ff6b85; --brand-glow: rgba(255,59,92,0.55); }
+.modal[data-brand="rog"]{ --brand:#f5b93f; --brand-glow: rgba(245,185,63,0.55); }
+.modal[data-brand="blackshark"]{ --brand:#b39dfb; --brand-glow: rgba(139,92,246,0.6); }
+.modal[data-brand="infinix"]{ --brand:#6ab8ff; --brand-glow: rgba(47,143,255,0.55); }
+.modal[data-brand="iqoo"]{ --brand:#4ade80; --brand-glow: rgba(34,197,94,0.55); }
+.modal[data-brand="poco"]{ --brand:#e2e8f7; --brand-glow: rgba(226,232,247,0.45); }
+
+.card{
+  background: linear-gradient(160deg, var(--bg-card), #090d1a);
+  border:1px solid var(--line);
+  border-radius:14px; padding:0; overflow:hidden;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+  cursor:pointer;
+  display:flex; flex-direction:column;
+}
+.card:hover{
+  border-color: var(--brand);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px -20px var(--brand-glow), 0 0 0 1px var(--brand-glow);
+}
+.card-visual{
+  height:190px; position:relative;
+  display:flex; align-items:center; justify-content:center;
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+}
+.card-visual img{ width:100%; height:100%; object-fit:cover; position:relative; z-index:1; filter:saturate(1.08) contrast(1.03); transition: transform .5s ease; }
+.card:hover .card-visual img{ transform: scale(1.06); }
+.stock-badge{
+  position:absolute; top:10px; left:10px; z-index:4;
+  font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600;
+  padding:3px 8px; border-radius:5px; letter-spacing:0.04em;
+  background: rgba(34,197,94,0.14); color:#4ade80; border:1px solid rgba(34,197,94,0.3);
+}
+.photo-badge{
+  position:absolute; bottom:8px; right:8px; z-index:4;
+  font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:600; letter-spacing:0.04em;
+  padding:3px 7px; border-radius:5px;
+  background: rgba(5,6,11,0.6); backdrop-filter: blur(4px);
+  border:1px solid var(--brand-glow); color: var(--brand);
+}
+/* franja de neón superior + viñeta con el color de marca, por encima de la foto real */
+.card-visual::before{
+  content:""; position:absolute; top:0; left:10%; right:10%; height:2px; z-index:3; pointer-events:none;
+  background: linear-gradient(90deg, transparent, var(--brand), transparent);
+  box-shadow: 0 0 14px 1px var(--brand-glow);
+  opacity:0.9;
+}
+.card-visual::after, .modal-visual::after{
+  content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 118%, var(--brand-glow), transparent 70%),
+    linear-gradient(180deg, transparent 55%, var(--brand-glow) 160%);
+  mix-blend-mode: overlay; opacity:0.55;
+}
+/* barrido holográfico al pasar el cursor */
+.sheen{ position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden; }
+.sheen::after{
+  content:""; position:absolute; top:-40%; left:-60%; width:36%; height:220%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: translateX(-120%) rotate(18deg);
+  transition: transform .8s ease;
+}
+.card:hover .sheen::after{ transform: translateX(340%) rotate(18deg); }
+
+/* Illustrated device art (used when no real photo is set) */
+@keyframes device-halo-spin{ to{ transform: translate(-50%,-50%) rotate(360deg); } }
+@keyframes device-glow-pulse{ 0%,100%{ opacity:0.6; } 50%{ opacity:1; } }
+@keyframes device-sheen-sweep{ 0%{ transform: translateX(-160%) rotate(18deg); } 55%,100%{ transform: translateX(180%) rotate(18deg); } }
+@keyframes device-sparkle-twinkle{ 0%,100%{ opacity:0.25; } 50%{ opacity:0.9; } }
+@keyframes device-float{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-6px); } }
+.device-art{ width:100%; height:100%; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+.device-art::before{
+  content:""; position:absolute; top:50%; left:50%; width:170%; height:170%;
+  transform: translate(-50%,-50%); border-radius:50%; pointer-events:none;
+  background: conic-gradient(from 0deg, transparent 0deg, var(--device-accent, rgba(47,143,255,0.4)) 60deg, transparent 140deg, transparent 220deg, var(--device-accent, rgba(47,143,255,0.4)) 300deg, transparent 360deg);
+  animation: device-halo-spin 7s linear infinite;
+  opacity:0.55;
+}
+.device-art::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:
+    radial-gradient(circle, #fff 0 2px, transparent 3px),
+    radial-gradient(circle, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle, #fff 0 2px, transparent 3px),
+    radial-gradient(circle, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle, #fff 0 1.5px, transparent 2.5px);
+  background-repeat:no-repeat;
+  background-position: 18% 22%, 82% 30%, 28% 78%, 74% 74%, 88% 55%;
+  animation: device-sparkle-twinkle 2.4s ease-in-out infinite alternate;
+  opacity:0.5;
+}
+.device-art.redmagic{ --device-accent: rgba(255,59,92,0.45); background: radial-gradient(ellipse 100% 60% at 50% 118%, rgba(255,59,92,0.28), transparent 70%), radial-gradient(ellipse 90% 100% at 50% -10%, rgba(255,59,92,0.12), transparent 65%); }
+.device-art.rog{ --device-accent: rgba(245,185,63,0.45); background: radial-gradient(ellipse 100% 60% at 50% 118%, rgba(245,185,63,0.28), transparent 70%), radial-gradient(ellipse 90% 100% at 50% -10%, rgba(245,185,63,0.12), transparent 65%); }
+.device-art.blackshark{ --device-accent: rgba(139,92,246,0.48); background: radial-gradient(ellipse 100% 60% at 50% 118%, rgba(139,92,246,0.3), transparent 70%), radial-gradient(ellipse 90% 100% at 50% -10%, rgba(139,92,246,0.14), transparent 65%); }
+.device-art.infinix{ --device-accent: rgba(47,143,255,0.45); background: radial-gradient(ellipse 100% 60% at 50% 118%, rgba(47,143,255,0.28), transparent 70%), radial-gradient(ellipse 90% 100% at 50% -10%, rgba(47,143,255,0.12), transparent 65%); }
+.device-art.iqoo{ --device-accent: rgba(34,197,94,0.45); background: radial-gradient(ellipse 100% 60% at 50% 118%, rgba(34,197,94,0.28), transparent 70%), radial-gradient(ellipse 90% 100% at 50% -10%, rgba(34,197,94,0.12), transparent 65%); }
+.device-art.poco{ --device-accent: rgba(255,255,255,0.38); background: radial-gradient(ellipse 100% 60% at 50% 118%, rgba(255,255,255,0.22), transparent 70%), radial-gradient(ellipse 90% 100% at 50% -10%, rgba(255,255,255,0.1), transparent 65%); }
+.phone-glyph{
+  width:88px; height:154px; border-radius:16px;
+  border:2.5px solid rgba(150,180,255,0.55);
+  background: linear-gradient(160deg, rgba(47,143,255,0.18), rgba(139,92,246,0.13));
+  position:relative; z-index:1; overflow:hidden;
+  box-shadow: 0 0 34px rgba(47,143,255,0.3), 0 18px 30px -14px rgba(0,0,0,0.6);
+  animation: device-glow-pulse 2.6s ease-in-out infinite, device-float 4s ease-in-out infinite;
+}
+.phone-glyph::after{
+  content:""; position:absolute; top:14px; left:8px; right:8px; bottom:12px;
+  border-radius:9px; background: repeating-linear-gradient(180deg, rgba(150,180,255,0.2) 0 2px, transparent 2px 8px);
+}
+.phone-glyph::before{
+  content:""; position:absolute; top:-30%; left:-70%; width:34%; height:220%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: device-sheen-sweep 3.4s ease-in-out infinite; z-index:2;
+}
+.glyph-cam{
+  position:absolute; top:8px; right:8px; width:12px; height:12px; border-radius:50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.5), rgba(10,14,26,0.9) 70%);
+  border:1px solid rgba(255,255,255,0.35); z-index:3;
+}
+.phone-glyph.lg{ width:128px; height:210px; border-radius:20px; }
+.phone-glyph.lg .glyph-cam{ width:16px; height:16px; top:12px; right:12px; }
+.device-art.redmagic .phone-glyph{ border-color: rgba(255,120,150,0.6); box-shadow:0 0 34px rgba(255,59,92,0.3), 0 18px 30px -14px rgba(0,0,0,0.6); }
+.device-art.rog .phone-glyph{ border-color: rgba(245,185,63,0.6); box-shadow:0 0 34px rgba(245,185,63,0.3), 0 18px 30px -14px rgba(0,0,0,0.6); }
+.device-art.blackshark .phone-glyph{ border-color: rgba(179,157,251,0.65); box-shadow:0 0 34px rgba(139,92,246,0.35), 0 18px 30px -14px rgba(0,0,0,0.6); }
+.device-art.infinix .phone-glyph{ border-color: rgba(120,180,255,0.6); box-shadow:0 0 34px rgba(47,143,255,0.32), 0 18px 30px -14px rgba(0,0,0,0.6); }
+.device-art.iqoo .phone-glyph{ border-color: rgba(74,222,128,0.6); box-shadow:0 0 34px rgba(34,197,94,0.3), 0 18px 30px -14px rgba(0,0,0,0.6); }
+.device-art.poco .phone-glyph{ border-color: rgba(226,232,247,0.6); box-shadow:0 0 34px rgba(255,255,255,0.22), 0 18px 30px -14px rgba(0,0,0,0.6); }
+
+.card-body{ padding:16px; display:flex; flex-direction:column; gap:10px; flex:1; }
+.brand-pill{
+  font-size:10px; font-weight:700; letter-spacing:0.08em; padding:3px 8px;
+  border-radius:5px; text-transform:uppercase; width:fit-content;
+}
+.brand-pill.redmagic{ background: rgba(255,59,92,0.14); color:#ff6b85; border:1px solid rgba(255,59,92,0.3); }
+.brand-pill.infinix{ background: rgba(47,143,255,0.14); color:var(--blue-glow); border:1px solid rgba(47,143,255,0.3); }
+.brand-pill.rog{ background: rgba(245,185,63,0.14); color:var(--amber); border:1px solid rgba(245,185,63,0.3); }
+.brand-pill.blackshark{ background: rgba(139,92,246,0.16); color:#b39dfb; border:1px solid rgba(139,92,246,0.35); }
+.brand-pill.iqoo{ background: rgba(34,197,94,0.14); color:#4ade80; border:1px solid rgba(34,197,94,0.3); }
+.brand-pill.poco{ background: rgba(255,255,255,0.10); color:#e2e8f7; border:1px solid rgba(255,255,255,0.2); }
+.card h3{ font-size:18px; font-weight:700; }
+.card-specs{ font-size:12px; color:var(--text-dim); line-height:1.6; }
+.card-footer{
+  margin-top:auto; padding-top:12px; border-top:1px solid var(--line);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.price-block .price{ font-family:'JetBrains Mono',monospace; font-weight:600; font-size:14px; color:var(--amber); }
+.price-block .price-note{ font-size:10.5px; color:var(--text-dimmer); }
+.add-btn{
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  border:none; color:#fff; font-weight:700; font-size:12.5px;
+  padding:8px 14px; border-radius:7px; cursor:pointer;
+  box-shadow: 0 4px 18px -8px rgba(139,92,246,0.7);
+  transition: filter .15s, box-shadow .15s, transform .15s;
+}
+.add-btn:hover{ filter:brightness(1.08); box-shadow: 0 6px 22px -6px rgba(139,92,246,0.85); transform:translateY(-1px); }
+.add-btn.added{ background:#1a2440; color:var(--text-dim); box-shadow:none; }
+
+/* ===== Trust strip ===== */
+.trust-strip{
+  max-width:1180px; margin: 44px auto 0; padding: 22px 20px;
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  display:grid; grid-template-columns: repeat(2,1fr); gap:18px;
+  position:relative; z-index:1;
+}
+@media(min-width:760px){ .trust-strip{ grid-template-columns: repeat(4,1fr); } }
+.trust-item{ display:flex; gap:10px; align-items:flex-start; }
+.trust-item .ico{ font-size:18px; }
+.trust-item b{ display:block; font-size:13px; font-weight:700; }
+.trust-item span{ font-size:11.5px; color:var(--text-dimmer); }
+
+footer{
+  position:relative; z-index:1;
+  margin-top:50px; padding: 30px 20px 44px; text-align:center;
+  color:var(--text-dimmer); font-size:12.5px;
+}
+footer .logo{ justify-content:center; display:flex; margin-bottom:8px; }
+footer .legal{ max-width:640px; margin:14px auto 0; line-height:1.6; font-size:11px; }
+
+/* ===== Product Modal ===== */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:150;
+  opacity:0; pointer-events:none; transition:opacity .25s;
+  display:flex; align-items:flex-end; justify-content:center;
+}
+.modal-overlay.open{ opacity:1; pointer-events:auto; }
+@media(min-width:760px){ .modal-overlay{ align-items:center; } }
+.modal{
+  background:var(--bg-panel); border:1px solid var(--line-hi);
+  border-radius:18px 18px 0 0; width:100%; max-width:640px; max-height:88vh;
+  overflow-y:auto; transform:translateY(30px); transition:transform .3s;
+}
+@media(min-width:760px){ .modal{ border-radius:18px; } }
+.modal-overlay.open .modal{ transform:translateY(0); }
+.modal-head{
+  padding:18px 20px; border-bottom:1px solid var(--line);
+  display:flex; justify-content:space-between; align-items:flex-start;
+}
+.modal-close{ background:none; border:none; color:var(--text-dim); font-size:22px; cursor:pointer; }
+.modal-visual{
+  height:220px; display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--line);
+  overflow:hidden; position:relative;
+}
+.modal-visual img{ width:100%; height:100%; object-fit:cover; position:relative; z-index:1; filter:saturate(1.08) contrast(1.03); }
+.modal-body{ padding:20px; }
+.modal-body h3{ font-size:24px; margin-bottom:6px; }
+.modal-specs-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; margin:16px 0;
+}
+.spec-box{ background:var(--bg-card); border:1px solid var(--line); border-radius:9px; padding:10px 12px; }
+.spec-box .k{ font-size:10.5px; color:var(--text-dimmer); text-transform:uppercase; letter-spacing:0.05em; font-family:'JetBrains Mono',monospace; }
+.spec-box .v{ font-size:13px; font-weight:600; margin-top:2px; }
+.grade-picker-label{ font-size:12.5px; font-weight:700; color:var(--text-dim); margin-top:14px; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.04em; }
+.grade-picker{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.grade-chip{
+  background:var(--bg-card); border:1px solid var(--line); border-radius:10px;
+  padding:9px 4px; display:flex; flex-direction:column; align-items:center; gap:3px;
+  cursor:pointer; color:var(--text-dim); transition:border-color .15s, background .15s;
+}
+.grade-chip .grade-letter{ font-family:'Rajdhani',sans-serif; font-weight:700; font-size:16px; color:var(--text); }
+.grade-chip .grade-price{ font-family:'JetBrains Mono',monospace; font-size:11px; }
+.grade-chip.active{ border-color:var(--blue-glow); background:rgba(47,143,255,0.14); color:var(--blue-glow); }
+.grade-chip.active .grade-letter{ color:var(--blue-glow); }
+.grade-desc{ font-size:12px; color:var(--text-dimmer); margin-top:8px; min-height:32px; }
+.modal-price{ font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:600; color:var(--amber); margin:16px 0 4px; }
+.modal-price-note{ font-size:12px; color:var(--text-dimmer); margin-bottom:16px; }
+.modal-add-btn{
+  width:100%; background: linear-gradient(90deg, var(--blue), var(--purple));
+  border:none; color:#fff; font-weight:700; padding:13px; border-radius:9px; font-size:14px; cursor:pointer;
+  box-shadow: 0 4px 18px -8px rgba(139,92,246,0.7);
+  transition: filter .15s, box-shadow .15s;
+}
+.modal-add-btn:hover{ filter:brightness(1.08); box-shadow: 0 6px 22px -6px rgba(139,92,246,0.85); }
+
+/* ===== Cart Drawer ===== */
+.overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:190; opacity:0; pointer-events:none; transition:opacity .25s; }
+.overlay.open{ opacity:1; pointer-events:auto; }
+.drawer{
+  position:fixed; top:0; right:0; bottom:0; width:100%; max-width:410px;
+  background:var(--bg-panel); border-left:1px solid var(--line); z-index:200;
+  transform:translateX(100%); transition:transform .3s ease; display:flex; flex-direction:column;
+}
+.drawer.open{ transform:translateX(0); }
+.drawer-head{ padding:18px 20px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+.drawer-head h3{ font-size:18px; }
+.close-btn{ background:none; border:none; color:var(--text-dim); font-size:22px; cursor:pointer; line-height:1; }
+.drawer-body{ flex:1; overflow-y:auto; padding:12px 20px; }
+.cart-item{ display:flex; justify-content:space-between; align-items:flex-start; padding:12px 0; border-bottom:1px solid var(--line); gap:10px; }
+.cart-item-name{ font-size:14px; font-weight:600; }
+.cart-item-sub{ font-size:12px; color:var(--text-dim); margin-top:2px; font-family:'JetBrains Mono',monospace; }
+.qty-controls{ display:flex; align-items:center; gap:8px; }
+.qty-controls button{ width:24px; height:24px; border-radius:6px; border:1px solid var(--line); background:var(--bg-card); color:var(--text); cursor:pointer; font-size:14px; }
+.remove-btn{ background:none; border:none; color:var(--red); font-size:12px; cursor:pointer; margin-top:6px; }
+.empty-cart{ text-align:center; color:var(--text-dim); padding:60px 20px; font-size:14px; }
+
+.drawer-summary{ padding:14px 0; border-top:1px solid var(--line); margin-top:6px; }
+.summary-row{ display:flex; justify-content:space-between; font-size:13px; color:var(--text-dim); padding:4px 0; }
+.summary-row.total{ font-size:15px; font-weight:700; color:var(--text); font-family:'JetBrains Mono',monospace; padding-top:8px; border-top:1px solid var(--line); margin-top:6px; }
+
+.drawer-foot{ border-top:1px solid var(--line); padding:16px 20px 20px; }
+.drawer-foot p{ font-size:12px; color:var(--text-dimmer); margin-bottom:12px; line-height:1.5; }
+.form-group{ margin-bottom:10px; }
+.form-group label{ font-size:12px; color:var(--text-dim); display:block; margin-bottom:4px; }
+.form-group select,.form-group input{
+  width:100%; background:var(--bg-card); border:1px solid var(--line); color:var(--text);
+  padding:9px 10px; border-radius:7px; font-size:13.5px; font-family:'Inter',sans-serif;
+}
+.form-group input:focus, .form-group select:focus, .add-btn:focus-visible, .cart-btn:focus-visible, .checkout-btn:focus-visible, .chip:focus-visible, .modal-add-btn:focus-visible, .modal-close:focus-visible, .close-btn:focus-visible{
+  outline: 2px solid var(--blue-glow); outline-offset: 2px;
+}
+.field-error{ color:#ff8fa3; font-size:11.5px; margin-top:4px; display:none; }
+.field-error.show{ display:block; }
+.checkout-btn{
+  width:100%; border:none; color:#fff; font-weight:700; padding:13px; border-radius:9px;
+  font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:8px;
+}
+.checkout-btn:disabled{ opacity:.6; cursor:wait; }
+.checkout-btn.wa{ background: linear-gradient(90deg, #22c55e, #16a34a); }
+.checkout-btn.stripe{ background: linear-gradient(90deg, #635bff, #8b5cf6); }
+.payment-note{
+  display:flex; gap:8px; align-items:flex-start; background:var(--bg-card);
+  border:1px solid var(--line); border-radius:9px; padding:10px 12px; font-size:11.5px;
+  color:var(--text-dimmer); margin-top:10px; line-height:1.5;
+}
+.checkout-error{
+  background: rgba(255,59,92,0.10); border:1px solid rgba(255,59,92,0.35); color:#ffd0d9;
+  border-radius:9px; padding:10px 12px; font-size:12.5px; margin-top:10px; display:none; line-height:1.5;
+}
+.checkout-error.show{ display:block; }
+.whatsapp-fallback{
+  display:block; text-align:center; margin-top:10px; font-size:12px; color:var(--text-dim); text-decoration:underline;
+}
+.spinner{
+  width:15px; height:15px; border-radius:50%;
+  border:2px solid rgba(255,255,255,0.35); border-top-color:#fff;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin{ to{ transform: rotate(360deg); } }
+.skeleton{ background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-hi) 37%, var(--bg-card) 63%); background-size: 400% 100%; animation: shimmer 1.4s ease infinite; }
+@keyframes shimmer{ 0%{ background-position: 100% 50%; } 100%{ background-position: 0 50%; } }
+
+.preview-banner{
+  position:relative; z-index:5; background: linear-gradient(90deg, rgba(47,143,255,0.16), rgba(139,92,246,0.16));
+  border-bottom:1px solid var(--line-hi); padding:10px 16px; text-align:center;
+  font-size:12.5px; color:var(--text-dim);
+}
+.preview-banner b{ color:var(--text); }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <header>
-    <span class="badge">Reservas Online</span>
-    <h1>Deja de perder clientes <span>por no contestar el teléfono</span></h1>
-    <p class="lead">Sistema de reservas online para tu negocio: tus clientes reservan cita 24/7, tú gestionas todo desde un panel. Listo en pocos días, con tu marca.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://wa.me/34602313668?text=Hola%2C%20me%20interesa%20el%20sistema%20de%20reservas%2C%20cu%C3%A9ntame%20m%C3%A1s" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-      <a class="btn btn-secondary" href="#como-funciona">Cómo funciona</a>
+<div class="noise-grid"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="preview-banner"><b>Vista previa del diseño</b> — catálogo, grados y fotos reales. El login/pago funcionan en la tienda ya desplegada.</div>
+<header>
+  <div class="header-inner">
+    <div class="logo">GAME <span>FIX</span></div>
+    <div class="header-actions">
+      <div class="country-switch" id="countrySwitch">
+        <button class="active" data-country="Nicaragua">🇳🇮 <span class="cs-label">Nicaragua</span></button>
+        <button data-country="Cuba">🇨🇺 <span class="cs-label">Cuba</span></button>
+      </div>
+      <button class="cart-btn" id="accountBtn">👤 <span id="accountLabel">Cuenta</span></button>
+      <button class="cart-btn" id="cartBtn">🛒 <span class="cart-count" id="cartCount">0</span></button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <section id="como-funciona">
-    <div class="section-title">Cómo funciona</div>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-body">
-          <h3>Me cuentas tu negocio</h3>
-          <p>Qué servicios ofreces, horarios, tu marca, logo y colores. Peluquería, clínica estética, gimnasio, taller — cualquier negocio con citas.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-body">
-          <h3>Personalizo tu sistema</h3>
-          <p>Calendario de reservas, servicios, panel de administración — todo adaptado a cómo trabajas.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-body">
-          <h3>Lo recibes listo</h3>
-          <p>Publicado y funcionando en pocos días. Tus clientes reservan solos, sin llamarte.</p>
-        </div>
-      </div>
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">SISTEMA EN LÍNEA · ENCARGO BAJO PEDIDO</div>
+    <h1>TU PRÓXIMO<br><span class="accent">NIVEL</span> GAMING</h1>
+    <p>Catálogo curado de móviles gaming de gama media a premium. Rendimiento probado, especificaciones reales, entrega verificada en Nicaragua y Cuba.</p>
+    <div class="hero-stats">
+      <div><b>21</b><span>Modelos activos</span></div>
+      <div><b>6</b><span>Marcas gaming</span></div>
+      <div><b>2</b><span>Países de entrega</span></div>
     </div>
-  </section>
-
-  <section>
-    <div class="section-title">Qué incluye</div>
-    <div class="features">
-      <div class="feature">
-        <span class="icon">📅</span>
-        <h3>Reservas 24/7</h3>
-        <p>Tus clientes reservan cuando quieran, sin llamarte ni esperar respuesta.</p>
-      </div>
-      <div class="feature">
-        <span class="icon">🗂️</span>
-        <h3>Panel de gestión</h3>
-        <p>Ves todas las citas, servicios y clientes desde un solo lugar.</p>
-      </div>
-      <div class="feature">
-        <span class="icon">💬</span>
-        <h3>CRM y reseñas</h3>
-        <p>Historial de clientes y valoraciones, integrados en el mismo panel.</p>
-      </div>
-      <div class="feature">
-        <span class="icon">📱</span>
-        <h3>Funciona en el móvil</h3>
-        <p>Tanto para ti como para tus clientes, sin apps que instalar.</p>
-      </div>
+  </div>
+  <div class="hero-panel">
+    <div class="panel-head">
+      <span class="mono">RENDIMIENTO // BENCHMARK</span>
+      <span class="live">LIVE</span>
     </div>
-  </section>
+    <div class="readout-row"><span class="label">Gama tope actual</span><span class="val">REDMAGIC 9S PRO</span></div>
+    <div class="readout-row"><span class="label">Refresco máx.</span><span class="val">144Hz</span></div>
+    <div class="readout-row"><span class="label">Enfriamiento</span><span class="val">ICE 13.5</span></div>
+    <div class="readout-row"><span class="label">Carga rápida</span><span class="val">120W</span></div>
+    <div class="readout-bar"><i></i></div>
+  </div>
+</section>
 
-  <section>
-    <div class="section-title">Ya funciona de verdad</div>
-    <div class="proof">
-      <p class="intro">Este mismo sistema ya lo usan estos dos negocios — puedes verlo funcionando ahora mismo:</p>
-      <div class="proof-item">
-        <div>
-          <div class="name">Ana Nails Pro</div>
-          <div class="desc">Reservas para salón de uñas</div>
-        </div>
-        <a href="https://ana-nails-xi.vercel.app" target="_blank" rel="noopener">Ver tienda →</a>
-      </div>
-      <div class="proof-item">
-        <div>
-          <div class="name">Luxury Hair Studio</div>
-          <div class="desc">Reservas para salón de peluquería</div>
-        </div>
-        <a href="https://luxury-hair-two.vercel.app" target="_blank" rel="noopener">Ver tienda →</a>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-title">Precio orientativo</div>
-    <div class="pricing">
-      <div class="row">
-        <span class="label">Puesta en marcha (una vez)</span>
-        <span class="value">400–700 €</span>
-      </div>
-      <div class="row">
-        <span class="label">Mantenimiento mensual (opcional)</span>
-        <span class="value">20–30 €/mes</span>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="final-cta">
-      <h2>¿Te interesa para tu negocio?</h2>
-      <p>Escríbeme y hablamos de tu caso, sin compromiso.</p>
-      <a class="btn btn-primary" href="https://wa.me/34602313668?text=Hola%2C%20me%20interesa%20el%20sistema%20de%20reservas%2C%20cu%C3%A9ntame%20m%C3%A1s" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-    </div>
-    <p class="foot-note">Desarrollo web y sistemas de reservas — Donostia-San Sebastián</p>
-  </footer>
-
+<div class="filter-bar" id="filterBar">
+  <span class="label">Marca</span>
+  <button class="chip active" data-filter="all">Todas</button>
+  <button class="chip" data-filter="REDMAGIC">RedMagic</button>
+  <button class="chip" data-filter="ROG PHONE">ROG Phone</button>
+  <button class="chip" data-filter="BLACK SHARK">Black Shark</button>
+  <button class="chip" data-filter="INFINIX">Infinix</button>
+  <button class="chip" data-filter="IQOO">iQOO</button>
+  <button class="chip" data-filter="POCO">POCO</button>
 </div>
+
+<div class="section-title">
+  <h2>Catálogo</h2>
+  <span id="itemCount">Cargando…</span>
+</div>
+
+<div class="grid" id="productGrid"></div>
+
+<div class="trust-strip">
+  <div class="trust-item"><span class="ico">✅</span><div><b>Equipos garantizados</b><span>Probados antes de enviar</span></div></div>
+  <div class="trust-item"><span class="ico">🚚</span><div><b>Envíos verificados</b><span>Nicaragua y Cuba</span></div></div>
+  <div class="trust-item"><span class="ico">🔒</span><div><b>Pago seguro</b><span>Transferencia bancaria con seguimiento en tu cuenta</span></div></div>
+  <div class="trust-item"><span class="ico">💬</span><div><b>Soporte directo</b><span>WhatsApp y email</span></div></div>
+</div>
+
+<footer>
+  <div class="logo">GAME <span>FIX</span></div>
+  <p>Tu juego. Tu estilo. Tu victoria.</p>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3 id="drawerTitle">Tu pedido</h3>
+    <button class="close-btn" id="closeDrawer" aria-label="Cerrar">×</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</div>
+
+<script>
+window.__GAMEFIX_PRODUCTS__ = [{"id":"redmagic-7","brand":"REDMAGIC","brandClass":"redmagic","name":"RedMagic 7","chip":"Snapdragon 8 Gen 1","refresh":"165Hz AMOLED","cooling":"ICE 9.0","battery":"5000mAh, 65W","price":559,"image":"https://fdn2.gsmarena.com/vv/bigpic/zte-nubia-red-magic-7.jpg"},{"id":"redmagic-7-pro","brand":"REDMAGIC","brandClass":"redmagic","name":"RedMagic 7 Pro","chip":"Snapdragon 8+ Gen 1","refresh":"165Hz AMOLED","cooling":"ICE 10.0","battery":"5200mAh, 135W","price":649,"image":"https://fdn2.gsmarena.com/vv/bigpic/zte-nubia-red-magic-7-pro.jpg"},{"id":"redmagic-8-pro","brand":"REDMAGIC","brandClass":"redmagic","name":"RedMagic 8 Pro","chip":"Snapdragon 8 Gen 2","refresh":"120Hz AMOLED","cooling":"ICE 11.0","battery":"6000mAh, 80W","price":749,"image":"https://fdn2.gsmarena.com/vv/bigpic/zte-nubia-red-magic-8-pro.jpg"},{"id":"redmagic-9-pro","brand":"REDMAGIC","brandClass":"redmagic","name":"RedMagic 9 Pro","chip":"Snapdragon 8 Gen 3","refresh":"144Hz AMOLED","cooling":"ICE 12.0","battery":"6000mAh","price":869,"image":"https://fdn2.gsmarena.com/vv/bigpic/zte-nubia-red-magic-9-pro.jpg"},{"id":"redmagic-9s-pro","brand":"REDMAGIC","brandClass":"redmagic","name":"RedMagic 9S Pro","chip":"Snapdragon 8 Gen 3 Leading","refresh":"144Hz AMOLED","cooling":"ICE 13.5","battery":"6500mAh","price":969,"image":"https://fdn2.gsmarena.com/vv/bigpic/zte-nubia-red-magic-9s-pro.jpg"},{"id":"redmagic-9-pro-plus","brand":"REDMAGIC","brandClass":"redmagic","name":"RedMagic 9 Pro+","chip":"Snapdragon 8 Gen 3","refresh":"144Hz, cámara bajo pantalla","cooling":"ICE 12.5","battery":"6000mAh, 120W","price":1039,"image":"https://fdn2.gsmarena.com/vv/bigpic/zte-nubia-red-magic-9-pro-plus.jpg"},{"id":"rog-phone-7","brand":"ROG PHONE","brandClass":"rog","name":"ROG Phone 7","chip":"Snapdragon 8 Gen 2","refresh":"165Hz AMOLED","cooling":"GameCool 7","battery":"6000mAh, 65W","price":939,"image":"https://fdn2.gsmarena.com/vv/bigpic/asus-rog-phone-7.jpg"},{"id":"rog-phone-8-pro","brand":"ROG PHONE","brandClass":"rog","name":"ROG Phone 8 Pro","chip":"Snapdragon 8 Gen 3","refresh":"165Hz AMOLED","cooling":"GameCool 8","battery":"5500mAh, 65W","price":1119,"image":"https://fdn2.gsmarena.com/vv/bigpic/asus-rog-phone-8-pro.jpg"},{"id":"rog-phone-9-pro","brand":"ROG PHONE","brandClass":"rog","name":"ROG Phone 9 Pro","chip":"Snapdragon 8 Elite","refresh":"185Hz AMOLED","cooling":"GameCool X","battery":"5800mAh, 65W","price":1249,"image":"https://fdn2.gsmarena.com/vv/bigpic/asus-rog-phone-9-pro.jpg"},{"id":"black-shark-5-pro","brand":"BLACK SHARK","brandClass":"blackshark","name":"Black Shark 5 Pro","chip":"Snapdragon 8 Gen 1","refresh":"144Hz AMOLED","cooling":"Bomba magnética","battery":"4650mAh, 120W","price":539,"image":"https://fdn2.gsmarena.com/vv/bigpic/xiaomi-black-shark-5-pro.jpg"},{"id":"black-shark-6","brand":"BLACK SHARK","brandClass":"blackshark","name":"Black Shark 6","chip":"Snapdragon 8 Gen 2","refresh":"144Hz AMOLED","cooling":"Sistema ICE avanzado","battery":"5000mAh, 120W","price":689,"image":""},{"id":"black-shark-7","brand":"BLACK SHARK","brandClass":"blackshark","name":"Black Shark 7","chip":"Snapdragon 8 Gen 3","refresh":"144Hz AMOLED","cooling":"Refrigeración dual","battery":"5500mAh, 120W","price":809,"image":""},{"id":"infinix-gt-20-pro","brand":"INFINIX","brandClass":"infinix","name":"Infinix GT 20 Pro","chip":"Dimensity 8300 Ultra","refresh":"144Hz","cooling":"Cámara de vapor","battery":"5200mAh","price":439,"image":"https://fdn2.gsmarena.com/vv/bigpic/infinix-gt-20-pro.jpg"},{"id":"infinix-gt-10-pro","brand":"INFINIX","brandClass":"infinix","name":"Infinix GT 10 Pro","chip":"Dimensity gaming series","refresh":"144Hz","cooling":"Sistema avanzado","battery":"5000mAh","price":349,"image":"https://fdn2.gsmarena.com/vv/bigpic/infinix-gt10-pro-5g.jpg"},{"id":"infinix-zero-30-5g","brand":"INFINIX","brandClass":"infinix","name":"Infinix Zero 30 5G","chip":"5G · pantalla curva AMOLED","refresh":"120Hz","cooling":"Estándar","battery":"5000mAh","price":369,"image":"https://fdn2.gsmarena.com/vv/bigpic/infinix-zero30-5g.jpg"},{"id":"iqoo-12","brand":"IQOO","brandClass":"iqoo","name":"iQOO 12","chip":"Snapdragon 8 Gen 3","refresh":"144Hz AMOLED","cooling":"Cámara de vapor","battery":"5000mAh, 120W","price":809,"image":"https://fdn2.gsmarena.com/vv/bigpic/vivo-iqoo12.jpg"},{"id":"iqoo-neo-9","brand":"IQOO","brandClass":"iqoo","name":"iQOO Neo 9","chip":"Dimensity 9300","refresh":"144Hz AMOLED","cooling":"Sistema de refrigeración líquida","battery":"5160mAh, 120W","price":569,"image":""},{"id":"iqoo-9","brand":"IQOO","brandClass":"iqoo","name":"iQOO 9","chip":"Snapdragon 8 Gen 1","refresh":"120Hz AMOLED","cooling":"Estándar reforzado","battery":"4500mAh, 66W","price":499,"image":"https://fdn2.gsmarena.com/vv/bigpic/vivo-iqoo-9.jpg"},{"id":"poco-f6","brand":"POCO","brandClass":"poco","name":"POCO F6","chip":"Snapdragon 8s Gen 3","refresh":"120Hz AMOLED","cooling":"Cámara de vapor","battery":"5000mAh, 90W","price":439,"image":"https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-f6.jpg"},{"id":"poco-f6-pro","brand":"POCO","brandClass":"poco","name":"POCO F6 Pro","chip":"Snapdragon 8 Gen 2","refresh":"120Hz AMOLED","cooling":"Cámara de vapor grande","battery":"5000mAh, 120W","price":539,"image":"https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-f6-pro.jpg"},{"id":"poco-x6-pro","brand":"POCO","brandClass":"poco","name":"POCO X6 Pro","chip":"Dimensity 8300 Ultra","refresh":"120Hz AMOLED","cooling":"Estándar","battery":"5000mAh, 67W","price":359,"image":"https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-x6-pro.jpg"}]
+;
+window.__GAMEFIX_GRADES__ = [{"id":"A","label":"Grado A (nuevo)","short":"Nuevo","desc":"Equipo nuevo, sellado o sin uso.","discount":0},{"id":"B","label":"Grado B (usado como nuevo)","short":"Como nuevo","desc":"Usado, en condición prácticamente perfecta — sin marcas visibles.","discount":0.1},{"id":"C","label":"Grado C (usado, con señales de uso)","short":"Señales de uso","desc":"Funciona perfecto, con señales visibles de uso normal (rayones leves, desgaste).","discount":0.2},{"id":"D","label":"Grado D (funcionando)","short":"Funcionando","desc":"Funciona 100%, con desgaste estético notorio (rayones o golpes leves, batería puede rendir algo menos).","discount":0.35}]
+;
+</script>
+<script>
+'use strict';
+let PRODUCTS = [];
+let GRADES = [];
+let gradesById = {};
+let activeFilter = 'all';
+let cart = [];
+let selectedGrade = 'A';
+let currentProduct = null;
+
+/* Solo se permiten mostrar como <img> fotos servidas por este host https,
+   ya verificado. Cualquier otro valor (incluido vacío, http:, u otro dominio)
+   cae automáticamente a la ilustración de marca — así los datos del catálogo
+   nunca pueden inyectar un origen de imagen arbitrario. */
+const ALLOWED_IMAGE_HOSTS = new Set(['fdn2.gsmarena.com']);
+function isSafeImageUrl(url){
+  if (!url) return false;
+  try{
+    const u = new URL(url, document.baseURI);
+    return u.protocol === 'https:' && ALLOWED_IMAGE_HOSTS.has(u.hostname);
+  }catch(e){ return false; }
+}
+
+function fmt(n){ return '$' + Number(n).toLocaleString('en-US'); }
+function escapeHtml(str){ return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function priceForGrade(basePrice, gradeId){
+  const g = gradesById[gradeId];
+  const discount = g && typeof g.discount === 'number' ? g.discount : 0;
+  return Math.round(basePrice * (1 - discount));
+}
+function deviceArtHTML(brandClass, size){
+  const cls = size === 'lg' ? 'phone-glyph lg' : 'phone-glyph';
+  return '<div class="device-art ' + brandClass + '"><div class="' + cls + '"><span class="glyph-cam"></span></div></div>';
+}
+function visualHTML(p, size){
+  if (isSafeImageUrl(p.image)) {
+    return '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-brand="' + p.brandClass + '" data-size="' + size + '" data-fallback="1">' +
+      '<span class="sheen" aria-hidden="true"></span>';
+  }
+  return deviceArtHTML(p.brandClass, size);
+}
+function photoBadge(p){
+  return isSafeImageUrl(p.image) ? '📷 FOTO REAL' : '◈ RENDER 3D';
+}
+function handleImgError(img){
+  const html = deviceArtHTML(img.dataset.brand, img.dataset.size);
+  const next = img.nextElementSibling;
+  if (next && next.classList.contains('sheen')) next.remove();
+  img.outerHTML = html;
+}
+/* Los <img> se insertan sin atributo onerror inline: se enlaza el evento
+   aquí mismo, así el CSP puede exigir script-src por hash y bloquear
+   cualquier manejador de evento inyectado desde fuera de este archivo. */
+function bindImageFallbacks(root){
+  root.querySelectorAll('img[data-fallback]').forEach(img => {
+    img.addEventListener('error', () => handleImgError(img), { once:true });
+  });
+}
+
+function renderProducts(){
+  const grid = document.getElementById('productGrid');
+  const filtered = activeFilter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.brand === activeFilter);
+  document.getElementById('itemCount').textContent = filtered.length + ' modelos';
+  grid.innerHTML = filtered.map(p =>
+    '<div class="card" data-id="' + p.id + '" data-brand="' + p.brandClass + '">' +
+      '<div class="card-visual">' +
+        '<span class="stock-badge">DISPONIBLE</span>' +
+        '<span class="photo-badge">' + photoBadge(p) + '</span>' +
+        visualHTML(p, 'sm') +
+      '</div>' +
+      '<div class="card-body">' +
+        '<span class="brand-pill ' + p.brandClass + '">' + escapeHtml(p.brand) + '</span>' +
+        '<h3>' + escapeHtml(p.name) + '</h3>' +
+        '<div class="card-specs">' + escapeHtml(p.chip) + ' · ' + escapeHtml(p.refresh) + '</div>' +
+        '<div class="card-footer">' +
+          '<div class="price-block">' +
+            '<div class="price">' + fmt(p.price) + '</div>' +
+            '<div class="price-note">Grado A · nuevo</div>' +
+            '<div class="price-note">Desde ' + fmt(priceForGrade(p.price, 'D')) + ' usado</div>' +
+          '</div>' +
+          '<button class="add-btn" data-id="' + p.id + '" type="button">Elegir grado</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>'
+  ).join('');
+  bindImageFallbacks(grid);
+  grid.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => openModal(card.dataset.id));
+  });
+}
+
+function openModal(id){
+  currentProduct = PRODUCTS.find(p => p.id === id);
+  selectedGrade = 'A';
+  const p = currentProduct;
+  const modalEl = document.getElementById('modalContent');
+  modalEl.dataset.brand = p.brandClass;
+  modalEl.innerHTML =
+    '<div class="modal-head">' +
+      '<span class="brand-pill ' + p.brandClass + '">' + escapeHtml(p.brand) + '</span>' +
+      '<button class="modal-close" id="modalClose" aria-label="Cerrar">×</button>' +
+    '</div>' +
+    '<div class="modal-visual"><span class="photo-badge">' + photoBadge(p) + '</span>' + visualHTML(p, 'lg') + '</div>' +
+    '<div class="modal-body">' +
+      '<h3>' + escapeHtml(p.name) + '</h3>' +
+      '<div class="modal-specs-grid">' +
+        '<div class="spec-box"><div class="k">Procesador</div><div class="v">' + escapeHtml(p.chip) + '</div></div>' +
+        '<div class="spec-box"><div class="k">Pantalla</div><div class="v">' + escapeHtml(p.refresh) + '</div></div>' +
+        '<div class="spec-box"><div class="k">Enfriamiento</div><div class="v">' + escapeHtml(p.cooling) + '</div></div>' +
+        '<div class="spec-box"><div class="k">Batería</div><div class="v">' + escapeHtml(p.battery) + '</div></div>' +
+      '</div>' +
+      '<div class="grade-picker-label">Elige el grado del equipo</div>' +
+      '<div class="grade-picker" id="gradePicker">' +
+        GRADES.map(g =>
+          '<div class="grade-chip ' + (g.id === selectedGrade ? 'active' : '') + '" data-grade="' + g.id + '">' +
+            '<span class="grade-letter">' + g.id + '</span>' +
+            '<span class="grade-price">' + fmt(priceForGrade(p.price, g.id)) + '</span>' +
+          '</div>'
+        ).join('') +
+      '</div>' +
+      '<div class="grade-desc" id="gradeDesc">' + escapeHtml(gradesById[selectedGrade].desc) + '</div>' +
+      '<div class="modal-price" id="modalPrice">' + fmt(priceForGrade(p.price, selectedGrade)) + '</div>' +
+      '<div class="modal-price-note">Precio orientativo · se confirma disponibilidad al hacer el pedido</div>' +
+      '<button class="modal-add-btn" id="modalAddBtn">+ Añadir al pedido</button>' +
+    '</div>';
+  bindImageFallbacks(modalEl);
+  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalOverlay').addEventListener('click', (e) => { if (e.target.id === 'modalOverlay') closeModal(); });
+  document.querySelectorAll('#gradePicker .grade-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      selectedGrade = chip.dataset.grade;
+      document.querySelectorAll('#gradePicker .grade-chip').forEach(c => c.classList.toggle('active', c.dataset.grade === selectedGrade));
+      document.getElementById('gradeDesc').textContent = gradesById[selectedGrade].desc;
+      document.getElementById('modalPrice').textContent = fmt(priceForGrade(p.price, selectedGrade));
+    });
+  });
+  document.getElementById('modalAddBtn').addEventListener('click', () => {
+    cart.push({ id: p.id, name: p.name, grade: selectedGrade, price: priceForGrade(p.price, selectedGrade) });
+    updateCartCount();
+    closeModal();
+    openDrawer();
+  });
+}
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); }
+function updateCartCount(){ document.getElementById('cartCount').textContent = cart.length; }
+
+function openDrawer(){
+  const body = document.getElementById('drawerBody');
+  if (!cart.length) {
+    body.innerHTML = '<div class="empty-cart">Tu carrito está vacío.</div>';
+  } else {
+    const total = cart.reduce((s, it) => s + it.price, 0);
+    body.innerHTML = cart.map((it, i) =>
+      '<div class="cart-item">' +
+        '<div>' +
+          '<div class="cart-item-name">' + escapeHtml(it.name) + '</div>' +
+          '<div class="cart-item-sub">Grado ' + it.grade + ' · ' + fmt(it.price) + '</div>' +
+          '<button class="remove-btn" data-i="' + i + '">Quitar</button>' +
+        '</div>' +
+      '</div>'
+    ).join('') +
+      '<div class="drawer-summary">' +
+        '<div class="summary-row total"><span>Total</span><span>' + fmt(total) + '</span></div>' +
+      '</div>' +
+      '<div class="payment-note">👀 Esto es solo una vista previa del diseño — el login, la transferencia y el seguimiento del pedido funcionan en la tienda ya desplegada.</div>';
+    body.querySelectorAll('.remove-btn').forEach(btn => {
+      btn.addEventListener('click', () => { cart.splice(Number(btn.dataset.i), 1); updateCartCount(); openDrawer(); });
+    });
+  }
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('drawer').classList.add('open');
+}
+function closeDrawerFn(){
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+}
+
+function initPreview(){
+  gradesById = Object.fromEntries(GRADES.map(g => [g.id, g]));
+  document.getElementById('overlay').addEventListener('click', closeDrawerFn);
+  document.getElementById('closeDrawer').addEventListener('click', closeDrawerFn);
+  document.getElementById('cartBtn').addEventListener('click', openDrawer);
+  document.getElementById('accountBtn').addEventListener('click', () => alert('El login y las cuentas funcionan en la tienda ya desplegada — esto es solo una vista previa visual del diseño.'));
+  document.querySelectorAll('.filter-bar .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      activeFilter = chip.dataset.filter;
+      document.querySelectorAll('.filter-bar .chip').forEach(c => c.classList.toggle('active', c === chip));
+      renderProducts();
+    });
+  });
+  renderProducts();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  PRODUCTS = window.__GAMEFIX_PRODUCTS__;
+  GRADES = window.__GAMEFIX_GRADES__;
+  initPreview();
+});
+
+</script>
 </body>
 </html>
